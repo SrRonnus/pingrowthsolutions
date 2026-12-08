@@ -1,20 +1,3 @@
-const search = document.querySelector('#legalSearch');
-const cards = [...document.querySelectorAll('.searchable')];
-const noResults = document.querySelector('#legalNoResults');
-
-if (search) {
-    search.addEventListener('input', () => {
-        const term = search.value.trim().toLowerCase();
-        let visible = 0;
-        cards.forEach(card => {
-            const matches = card.dataset.search.includes(term) || card.textContent.toLowerCase().includes(term);
-            card.hidden = !matches;
-            if (matches) visible += 1;
-        });
-        if (noResults) noResults.hidden = visible !== 0;
-    });
-}
-
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNavigation = document.querySelector('#main-navigation');
 
@@ -33,14 +16,10 @@ if (menuToggle && mainNavigation) {
         mainNavigation.classList.toggle('is-open', !isOpen);
     });
 
-    mainNavigation.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', closeMenu);
-    });
-
+    mainNavigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape') closeMenu();
     });
-
     window.addEventListener('resize', () => {
         if (window.innerWidth > 900) closeMenu();
     });
@@ -104,6 +83,8 @@ scrollProgress.className = 'scroll-progress';
 scrollProgress.setAttribute('aria-hidden', 'true');
 document.body.prepend(scrollProgress);
 
+const siteHeader = document.querySelector('.site-header');
+const hero = document.querySelector('.hero');
 let scrollTicking = false;
 
 function updateScrollEffects() {
@@ -112,12 +93,12 @@ function updateScrollEffects() {
     const progress = scrollRange > 0 ? Math.min(scrollTop / scrollRange, 1) : 0;
     scrollProgress.style.transform = `scaleX(${progress})`;
 
-    const hero = document.querySelector('.hero');
     if (hero) {
-        const heroOffset = Math.min(scrollTop * 0.12, 90);
-        hero.style.setProperty('--hero-scroll', `${heroOffset}px`);
+        hero.style.setProperty('--hero-scroll', `${Math.min(scrollTop * 0.12, 90)}px`);
     }
-
+    if (siteHeader) {
+        siteHeader.classList.toggle('is-floating', scrollTop > 24);
+    }
     scrollTicking = false;
 }
 
@@ -129,17 +110,6 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 updateScrollEffects();
-
-const siteHeader = document.querySelector('.site-header');
-
-function updateHeaderState() {
-    if (siteHeader) {
-        siteHeader.classList.toggle('is-floating', window.scrollY > 24);
-    }
-}
-
-window.addEventListener('scroll', updateHeaderState, { passive: true });
-updateHeaderState();
 
 const socialIcons = {
     'TikTok': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 3c.35 1.88 1.36 3.25 3.3 3.82v3.1a8.8 8.8 0 0 1-3.3-.78v6.02a6.17 6.17 0 1 1-5.32-6.1v3.18a3.02 3.02 0 1 0 2.17 2.89V3h3.15Z"/></svg>',
@@ -158,7 +128,7 @@ document.querySelectorAll('.social-links a').forEach(link => {
 if (!document.querySelector('.whatsapp-float')) {
     const whatsapp = document.createElement('a');
     whatsapp.className = 'whatsapp-float';
-    whatsapp.href = 'https://wa.me/?text=' + encodeURIComponent('Hola Pingrowth Solutions, quiero conversar sobre un proyecto digital.');
+    whatsapp.href = 'https://wa.me/0997161589?text=' + encodeURIComponent('Hola Pingrowth Solutions, quiero conversar sobre un proyecto digital.');
     whatsapp.target = '_blank';
     whatsapp.rel = 'noopener noreferrer';
     whatsapp.setAttribute('aria-label', 'Contactar por WhatsApp');
