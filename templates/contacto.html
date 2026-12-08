@@ -1,41 +1,68 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto | Pingrowth Solutions</title>
-    <link rel="stylesheet" href="../styles/main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacta a Pingrowth Solutions para cotizar tu sitio web, sistema o proyecto digital.">
+  <meta name="theme-color" content="#17182a">
+  <title>Contacto | Pingrowth Solutions</title>
+  <link rel="stylesheet" href="../styles/site.css">
+  <link rel="icon" href="../imgs/logo_pingrowth_negativa-.png" type="image/png">
 </head>
 <body>
-    <header class="site-header">
-        <div class="header-inner">
-            <a class="brand" href="../index.html" aria-label="Ir a Inicio"><img src="../imgs/pingrowth-logo.png" alt="Pingrowth Solutions"></a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú">
-                <span></span><span></span><span></span>
-            </button>
-            <nav id="main-navigation" class="main-nav" aria-label="Navegación principal"><ul>
-                <li><a href="../index.html">Inicio</a></li>
-                <li><a href="servicios.html">Servicios</a></li>
-                <li><a href="nosotros.html">Nosotros</a></li>
-                <li><a class="active" href="contacto.html" aria-current="page">Contacto</a></li>
-            </ul></nav>
-        </div>
-    </header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Ir a Inicio"><img src="../imgs/logo_pingrowth_negativa-.png" alt="Pingrowth Solutions"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+      <nav id="main-navigation" class="main-nav" aria-label="Navegación principal"><ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a class="active" href="contacto.html" aria-current="page">Contacto</a></li>
+      </ul></nav>
+    </div>
+  </header>
 
-    <main>
-        <section class="hero"><div class="hero-copy">
-            <p class="page-label">Página actual · Contacto</p>
-            <h1>Hagamos realidad tu próximo proyecto.</h1>
-            <p>Cuéntanos qué necesitas y encontremos juntos la mejor solución.</p>
-        </div></section>
+  <main>
+    <section class="hero">
+      <div class="container"><div class="hero-copy">
+        <p class="page-label">Contacto</p>
+        <h1>Convirtamos tu idea en un proyecto concreto.</h1>
+        <p>Cuéntanos qué quieres mejorar o crear. Te ayudaremos a definir el siguiente paso con claridad.</p>
+      </div></div>
+    </section>
 
-        <section class="page-section">
-            <article class="info-panel"><h2>Información</h2><ul class="contact-list"><li>Correo: <a href="mailto:info@pingrowthsolutions.com">info@pingrowthsolutions.com</a></li><li>Servicios disponibles a nivel internacional.</li></ul></article>
-            <article class="info-panel"><h2>¿Qué puedes enviarnos?</h2><p>Objetivos del proyecto, alcance, plazos, presupuesto aproximado y cualquier referencia que te ayude a explicar tu idea.</p></article>
-        </section>
-    </main>
+    <section class="section section-light">
+      <div class="container contact-layout">
+        <aside class="contact-card">
+          <p class="eyebrow" style="color:#56d5e7">Información</p>
+          <h2>Hablemos</h2>
+          <p>Atendemos proyectos a nivel internacional y podemos comenzar con una conversación sin compromiso.</p>
+          <p><strong>Correo</strong><br><a href="mailto:info@pingrowthsolutions.com">info@pingrowthsolutions.com</a></p>
+          <p><strong>Horarios</strong><br>Lunes a viernes · 9:00–18:00</p>
+        </aside>
 
-    <footer><p>&copy; 2026 Pingrowth Solutions</p></footer>
-    <script src="../scripts/app.js"></script>
+        <form id="contact-form" class="contact-form">
+          <div class="form-row">
+            <div class="field"><label for="name">Nombre</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label for="service">Tipo de proyecto</label><input id="service" name="service" type="text" placeholder="Sitio web, catálogo, sistema…"></div>
+          <div class="field"><label for="message">Cuéntanos tu idea</label><textarea id="message" name="message" required placeholder="Objetivos, alcance, plazos y presupuesto aproximado"></textarea></div>
+          <button class="button button-primary" type="submit">Enviar solicitud</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand-block"><span class="footer-brand">Pingrowth Solutions</span><span>Tecnología con visión de crecimiento.</span></div>
+      <nav class="footer-links" aria-label="Navegación del footer"><strong>Explorar</strong><a href="../index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+      <div class="footer-social"><strong>Redes sociales</strong><div class="social-links"><a href="https://www.tiktok.com/@pingrowthsolutions" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TK</a><a href="https://www.instagram.com/pingrowthsolutions/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a><a href="https://www.facebook.com/pingrowthsolutions" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a></div></div>
+      <div class="footer-bottom">© 2026 Pingrowth Solutions · Soluciones digitales a nivel internacional</div>
+    </div>
+  </footer>
+  <script src="../scripts/app.js"></script>
 </body>
 </html>
